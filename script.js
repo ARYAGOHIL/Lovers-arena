@@ -31,3 +31,32 @@ document.addEventListener("DOMContentLoaded", () => {
     seen.observe(el);
   });
 });
+
+
+// Background music button (needs music.mp3 next to this file)
+document.addEventListener("DOMContentLoaded", () => {
+  const music = new Audio("music.mp3");
+  music.loop = true;
+  music.volume = 0.35;
+  music.preload = "metadata";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "button primary";
+  btn.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:20;border:0;cursor:pointer";
+  const store = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
+  const read = k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  const label = () => btn.textContent = music.paused ? "♫ Play music" : "❚❚ Pause music";
+  music.addEventListener("loadedmetadata", () => {
+    music.currentTime = Number(read("musicTime")) || 0;
+    label();
+    document.body.appendChild(btn);
+    if (read("musicOn") === "1") music.play().catch(() => {});
+  }, { once: true });
+  music.addEventListener("play", label);
+  music.addEventListener("pause", label);
+  btn.addEventListener("click", () => {
+    if (music.paused) { store("musicOn", "1"); music.play().catch(() => {}); }
+    else { store("musicOn", "0"); music.pause(); }
+  });
+  addEventListener("pagehide", () => store("musicTime", music.currentTime));
+});
