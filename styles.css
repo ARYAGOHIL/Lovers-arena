@@ -42,3 +42,16 @@ button.button{border:0;cursor:pointer}button.button:disabled{opacity:.4;cursor:n
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .person{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 10px;background:#1a0e26;border:1px solid var(--line);border-radius:22px;font-weight:700}
 .person b{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:var(--glow);font-size:28px}
+
+/* ===== Spin page stage ===== */
+.spin-page{gap:40px}
+.wheel-box{width:min(520px,100%);filter:drop-shadow(0 0 35px #5b46e577)}
+#wheel{border:0;box-shadow:0 0 0 6px #ffd24a,0 0 0 20px #17152e}
+#wheel:after{content:"";position:absolute;inset:-16px;border-radius:50%;background:repeating-conic-gradient(#fff 0 3deg,transparent 3deg 18deg);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));mask:radial-gradient(closest-side,transparent calc(100% - 10px),#000 calc(100% - 9px))}
+#wheel span{color:#fff;padding-top:7%;font:800 22px var(--font);letter-spacing:.5px;text-shadow:0 2px 4px #0008}
+.pointer{top:-30px;left:calc(50% - 22px);border-width:22px;border-top:44px solid #ffd24a;z-index:3}
+.hub{position:absolute;left:50%;top:50%;translate:-50% -50%;width:21%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#17152e;color:#ffd24a;border:5px solid #ffd24a;font:800 20px var(--display);letter-spacing:2px}
+.spin-page .button{font-size:14px;padding:16px 24px}
+#status{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+@media(max-width:850px){.wheel-box{margin-top:20px;width:calc(100% - 40px);max-width:460px}}
+@media(max-width:480px){#wheel span{font-size:16px}.hub{font-size:14px}}

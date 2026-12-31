@@ -1,15 +1,15 @@
 // Paste your Cloudflare Worker URL here (no trailing slash). See worker/SETUP.md
-const API = "";
+const API = "https://lovers-spin.loversarena.workers.dev";
 
 (async () => {
   const $ = id => document.getElementById(id);
   const wheel = $("wheel"), status = $("status"), spin = $("spin"), login = $("login");
   const say = t => status.textContent = t;
-  let prizes = ["VIP role", "Custom role", "Shoutout", "Better luck", "Sticker pick", "Emoji pick", "Event pass", "Nitro", "100k OwO", "200k OwO", "300k OwO", "₹10", "1M OwO", "Netflix login"];
+  let prizes = ["100k OwO", "Better luck", "200k OwO", "₹10", "300k OwO", "1M OwO", "Netflix login"];
   let turn = 0, voteAgain = 0;
   const draw = () => {
-    const step = 360 / prizes.length, colors = ["#c9f4f2","#ddd7ff","#ffd6f3","#fff"];
-    wheel.style.background = `conic-gradient(${prizes.map((_, i) => `${colors[i % 4 === 0 && i === prizes.length - 1 ? 1 : i % 4]} ${i * step}deg ${(i + 1) * step}deg`)})`;
+    const step = 360 / prizes.length, colors = ["#5b46e5","#2b2756","#b81f91","#0b7f89","#c2410c","#7c2bbf","#b4132f"];
+    wheel.style.background = `conic-gradient(${prizes.map((_, i) => `${colors[i % colors.length]} ${i * step}deg ${(i + 1) * step}deg`)})`;
     wheel.replaceChildren(...prizes.map((p, i) => {
       const s = document.createElement("span");
       s.textContent = p;
