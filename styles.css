@@ -55,3 +55,7 @@ button.button{border:0;cursor:pointer}button.button:disabled{opacity:.4;cursor:n
 #status{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px}
 @media(max-width:850px){.wheel-box{margin-top:20px;width:calc(100% - 40px);max-width:460px}}
 @media(max-width:480px){#wheel span{font-size:16px}.hub{font-size:14px}}
+
+/* Clean wheel labels */
+#wheel span{writing-mode:vertical-rl;justify-content:center;align-items:flex-start;padding-top:6%;font:700 17px var(--font);letter-spacing:0;white-space:nowrap;text-shadow:0 1px 3px #0008}
+@media(max-width:850px){#wheel span{font-size:13px}}
