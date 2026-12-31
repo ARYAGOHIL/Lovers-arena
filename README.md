@@ -7,7 +7,7 @@ A responsive, multi-page static website for Lovers-Arenaa. Built with plain HTML
 - `community.html` — Community
 - `events.html` — Events
 - `stickers.html` — Stickers
-- `team.html` — Team
+- `spin.html` — Vote & Spin (setup: `worker/SETUP.md`)
 - `rules.html` — Rules
 - `contact.html` — Contact
 
