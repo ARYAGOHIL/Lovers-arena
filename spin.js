@@ -18,6 +18,11 @@ const API = "https://lovers-spin.loversarena.workers.dev";
     }));
   };
   draw();
+  const angleFor = d => {
+  let i = prizes.indexOf(d.prize);
+  if (i < 0) i = d.index;
+  return 360 - (i + .5) * (360 / prizes.length);
+};
   if (!API) { login.disabled = true; return say("The wheel is opening soon."); }
 
   const hash = new URLSearchParams(location.hash.slice(1));
@@ -36,17 +41,21 @@ const API = "https://lovers-spin.loversarena.workers.dev";
   const refresh = async () => {
     const d = await call("/me");
     spin.disabled = !(d.voted && !d.result);
-    if (d.result) say(won(d.result));
-    else if (d.voted) say(`Vote confirmed, ${d.name}. Your spin is unlocked.`);
-    else say(`Hi ${d.name}. Vote on Top.gg, then come back to this tab.`);
-    voteAgain = d.voted;
+   if (d.result) {
+  turn = angleFor(d.result);
+  wheel.style.transition = "none";
+  wheel.style.transform = `rotate(${turn}deg)`;
+  wheel.offsetHeight;
+  wheel.style.transition = "";
+  say(won(d.result));
+}
   };
   spin.onclick = async () => {
     spin.disabled = true;
     try {
       const d = await call("/spin", "POST");
       if (d.index < 0) return say("No active vote found. Vote on Top.gg first.");
-      turn = Math.ceil(turn / 360) * 360 + 1800 + 360 - (d.index + .5) * (360 / prizes.length);
+  turn = Math.ceil(turn / 360) * 360 + 1800 + angleFor(d);
       wheel.style.transform = `rotate(${turn}deg)`;
       say("Spinning…");
       setTimeout(() => say(won(d)), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 5100);
